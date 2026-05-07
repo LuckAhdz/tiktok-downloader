@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Bulk Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <svg width="32" height="32" viewBox="0 0 448 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+      </svg>
+      <h1>TikTok Bulk Downloader</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <div class="textarea-header">
+        <label for="links-input">Pega tus links de TikTok aquí (uno por línea)</label>
+        <span class="link-counter" id="link-counter">0 links detectados</span>
+      </div>
+      <textarea id="links-input" placeholder="https://vm.tiktok.com/ZM...&#10;https://www.tiktok.com/@user/video/123..." rows="6"></textarea>
+      <div class="actions">
+        <button id="btn-process" class="btn primary-btn">Procesar links</button>
+        <button id="btn-clear" class="btn secondary-btn">Limpiar</button>
+      </div>
+    </section>
+
+    <section id="loading-section" class="hidden">
+      <div class="spinner"></div>
+      <p>Procesando videos...</p>
+    </section>
+
+    <section id="results-section" class="results-grid">
+      <!-- Tarjetas de resultados se inyectarán aquí -->
+    </section>
+  </main>
+
+  <div id="sticky-panel" class="sticky-panel hidden">
+    <div class="sticky-panel-content">
+      <div class="progress-container">
+        <div class="progress-info">
+          <span id="progress-text">0 / 0 videos descargados</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+      <button id="btn-download-all" class="btn success-btn">Descargar todos</button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
